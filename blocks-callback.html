@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>c.l.e.a.n. — возврат в приложение</title>
+  <meta name="robots" content="noindex">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+           background: #0f1115; color: #f2f4f8; display: flex; min-height: 100vh;
+           margin: 0; align-items: center; justify-content: center; text-align: center; }
+    main { padding: 24px; max-width: 420px; }
+    a.btn { display: inline-block; margin-top: 16px; padding: 12px 20px; border-radius: 12px;
+            background: #ff7a1a; color: #10131a; text-decoration: none; font-weight: 600; }
+    p { color: #aab2c0; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Возврат в c.l.e.a.n.</h1>
+    <p id="status">Перенаправляем в приложение…</p>
+    <a class="btn" id="manual" href="cleanfitblocks://oauth/callback">Открыть c.l.e.a.n.</a>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var out = new URLSearchParams();
+      ["code", "state", "error", "error_description"].forEach(function (key) {
+        if (params.has(key)) out.set(key, params.get(key));
+      });
+      var suffix = out.toString();
+      var target = "cleanfitblocks://oauth/callback" + (suffix ? "?" + suffix : "");
+      document.getElementById("manual").setAttribute("href", target);
+      document.getElementById("status").textContent = "Перенаправляем в приложение…";
+      window.location.replace(target);
+    })();
+  </script>
+</body>
+</html>
