@@ -25,7 +25,7 @@
     (function () {
       var params = new URLSearchParams(window.location.search);
       var out = new URLSearchParams();
-      ["code", "state", "error", "error_description"].forEach(function (key) {
+      ["code", "state", "iss", "error", "error_description"].forEach(function (key) {
         if (params.has(key)) out.set(key, params.get(key));
       });
       var suffix = out.toString();
